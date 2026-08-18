@@ -1,5 +1,8 @@
 # RESULTS — exact claim, evidence, and limits
 
+Archived at Zenodo: [10.5281/zenodo.21988176](https://doi.org/10.5281/zenodo.21988176)
+· Source: <https://github.com/Ganador1/lazarus-no-five-sphere>
+
 ## The claim, stated precisely
 
 > There exist at least three pairwise structurally distinct 36-point subsets of

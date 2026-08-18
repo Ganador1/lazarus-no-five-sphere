@@ -8,12 +8,11 @@ authors:
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0005-9759-1154"
 repository-code: "https://github.com/Ganador1/lazarus-no-five-sphere"
-# STEP AFTER THE FIRST ZENODO RELEASE: uncomment the block below and paste the
-# concept DOI that Zenodo issues (it does not exist until the release is made).
-# identifiers:
-#   - type: doi
-#     value: 10.5281/zenodo.XXXXXXXX
-#     description: "Zenodo concept DOI (always resolves to the latest version)"
+doi: "10.5281/zenodo.21988176"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.21988176"
+    description: "Zenodo concept DOI (always resolves to the latest version)"
 # The certificates, text and data (the substance of this deposit) are CC BY 4.0.
 # The two verifier programs under verification/ are MIT; see LICENSE.
 license: CC-BY-4.0

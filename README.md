@@ -1,5 +1,9 @@
 # Lazarus — chiral witnesses for C(13) ≥ 36
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21988176.svg)](https://doi.org/10.5281/zenodo.21988176)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Data & text: CC BY 4.0](https://img.shields.io/badge/data%20%26%20text-CC%20BY%204.0-lightgrey.svg)](LICENSE-CC-BY-4.0.md)
+
 **"No 5 points on a sphere" grid problem** · AlphaEvolve problem #60
 
 Two explicit 36-point subsets of {0,…,12}³ containing no 5 points on a common
@@ -149,5 +153,13 @@ circling a single exhausted basin around the known record.
 - Code (`verification/`): MIT — see `LICENSE`
 - Certificates, text and data: CC BY 4.0 — see `LICENSE-CC-BY-4.0.md`
 
-Attribution for reuse: Giovanni Arangio, *Lazarus — chiral 36-point witnesses
-for C(13) ≥ 36*, 2026. See `CITATION.cff`.
+## Citing
+
+```
+Arangio, G. (2026). Lazarus — chiral 36-point witnesses for C(13) ≥ 36
+(no 5 on a sphere grid problem). Zenodo. https://doi.org/10.5281/zenodo.21988176
+```
+
+Concept DOI [10.5281/zenodo.21988176](https://doi.org/10.5281/zenodo.21988176)
+always resolves to the latest version. Machine-readable metadata is in
+`CITATION.cff`.
