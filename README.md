@@ -156,7 +156,7 @@ circling a single exhausted basin around the known record.
 ## Citing
 
 ```
-Arangio, G. (2026). Lazarus — chiral 36-point witnesses for C(13) ≥ 36
+Arangio, G. V. (2026). Lazarus — chiral 36-point witnesses for C(13) ≥ 36
 (no 5 on a sphere grid problem). Zenodo. https://doi.org/10.5281/zenodo.21988176
 ```
 

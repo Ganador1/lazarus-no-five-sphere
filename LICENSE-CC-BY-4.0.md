@@ -9,7 +9,7 @@ license, and indicate if changes were made.
 
 Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
 
-Attribution: Giovanni Arangio, "Chiral witnesses for C(13) >= 36", 2026.
+Attribution: Giovanni Vicenzo Arangio, "Chiral witnesses for C(13) >= 36", 2026.
 
 Note: the historical 36-point centrosymmetric record referenced for comparison
 is NOT included in this repository. It is prior work by John Erlbacher

@@ -4,7 +4,7 @@ title: "Lazarus — chiral 36-point witnesses for C(13) >= 36 (no 5 on a sphere 
 type: dataset
 authors:
   - family-names: Arangio
-    given-names: Giovanni
+    given-names: Giovanni Vicenzo
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0005-9759-1154"
 repository-code: "https://github.com/Ganador1/lazarus-no-five-sphere"
