@@ -14,9 +14,9 @@ repository-code: "https://github.com/Ganador1/lazarus-no-five-sphere"
 #   - type: doi
 #     value: 10.5281/zenodo.XXXXXXXX
 #     description: "Zenodo concept DOI (always resolves to the latest version)"
-license:
-  - MIT
-  - CC-BY-4.0
+# The certificates, text and data (the substance of this deposit) are CC BY 4.0.
+# The two verifier programs under verification/ are MIT; see LICENSE.
+license: CC-BY-4.0
 date-released: "2026-08-17"
 keywords:
   - discrete geometry
@@ -37,12 +37,12 @@ abstract: >-
   Demonstrandum, DOI 10.5281/zenodo.20673864). Every certificate is verified by
   two independently written exact-integer checkers with mutation testing.
 references:
-  - type: data
+  - type: dataset
     title: "Demonstrandum — wave-1 verified artifacts (C(13) >= 36 record)"
     authors:
       - family-names: Erlbacher
         given-names: John
         affiliation: "Independent Researcher"
         orcid: "https://orcid.org/0009-0003-6851-4139"
-    doi: 10.5281/zenodo.20673864
-    repository-code: "https://github.com/demonstrandum-research/artifacts"
+    doi: "10.5281/zenodo.20673864"
+    url: "https://github.com/demonstrandum-research/artifacts"
