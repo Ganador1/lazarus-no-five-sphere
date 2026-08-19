@@ -16,7 +16,7 @@ identifiers:
 # The certificates, text and data (the substance of this deposit) are CC BY 4.0.
 # The two verifier programs under verification/ are MIT; see LICENSE.
 license: CC-BY-4.0
-date-released: "2026-08-17"
+date-released: "2026-08-18"
 keywords:
   - discrete geometry
   - combinatorics
@@ -26,9 +26,9 @@ keywords:
   - AlphaEvolve problem 60
 abstract: >-
   Two explicit 36-point subsets of the grid {0,...,12}^3 containing no five
-  points on a common sphere or plane, together with 19 representative 35-point
-  configurations and a canonical-hash index of 1,685 distinct valid 35-point
-  classes. Both 36-point witnesses have trivial Euclidean automorphism group
+  points on a common sphere or plane, together with 29 representative 35-point
+  configurations and the complete set of 2,212 distinct valid 35-point classes
+  found by the search. Both 36-point witnesses have trivial Euclidean automorphism group
   (in particular they are chiral) and share no point with the previously known
   centrosymmetric 36-point record, showing that central symmetry is not
   necessary to attain size 36 at n = 13. This does not improve the lower bound

@@ -6,15 +6,25 @@
 
 **"No 5 points on a sphere" grid problem** · AlphaEvolve problem #60
 
-Two explicit 36-point subsets of {0,…,12}³ containing no 5 points on a common
-sphere or plane. Both have **trivial symmetry**: the only isometry of the grid
-mapping either set to itself is the identity. Neither shares a single point
-with the previously known 36-point construction, which is centrosymmetric.
+**Central symmetry is not necessary to reach 36 points at n = 13.** Restricting
+a search to the centrosymmetric subspace — the standard technique, since it
+halves the search dimension — provably discards valid solutions at this size.
 
-This does **not** improve the lower bound. C(13) ≥ 36 was already established.
-What these certificates show is that 36 points are reachable by configurations
-structurally unrelated to the known one — in particular, that central symmetry
-is not necessary at this size.
+The evidence is two explicit 36-point subsets of {0,…,12}³ with no 5 points on
+a common sphere or plane, each with **trivial Euclidean automorphism group**
+(the only isometry mapping either set to itself is the identity), and sharing
+no point with the previously known centrosymmetric 36-point construction or
+with each other.
+
+This does **not** improve the lower bound: C(13) ≥ 36 was already established.
+The contribution is structural, not numerical.
+
+A note on framing: asymmetry is the *generic* outcome of unrestricted search
+here — all 2,212 valid 35-point configurations this campaign found are also
+chiral with trivial stabilizer. The notable fact is not that these witnesses
+are chiral, but that the previously known 36-point record is centrosymmetric,
+which appears to be a property of the search method that produced it rather
+than of the problem.
 
 ## Verify in one command
 
@@ -24,9 +34,9 @@ No dependencies beyond the Python standard library. No network access.
 python3 verification/verify_all.py
 ```
 
-Expected output ends with `TOTAL: 50 PASS, 0 FAIL` and exit code 0.
-It takes a few minutes: the bundle contains 21 certificates and every
-five-point subset of each is checked exhaustively.
+Expected output ends with `TOTAL: 71 PASS, 0 FAIL` and exit code 0.
+It takes about a minute (44 s measured): the bundle's certificates are
+checked exhaustively over every five-point subset.
 
 The verifier checks every one of the C(36,5) = 376,992 five-point subsets of
 each certificate in exact integer arithmetic (Bareiss fraction-free
@@ -59,8 +69,8 @@ radius).
 |---|---|
 | `certificates/36-point/witness-A.json` | 36 points, trivial symmetry group, valid |
 | `certificates/36-point/witness-B.json` | 36 points, trivial symmetry group, valid |
-| `certificates/35-point/w35-01…19.json` | 19 valid 35-point sets spanning the observed structural range |
-| `certificates/35-point/canonical-hashes.json` | index of **all 1,685** distinct valid 35-point classes found |
+| `certificates/35-point/w35-01…29.json` | 29 valid 35-point sets spanning the observed structural range |
+| `certificates/35-point/canonical-hashes.json` | index of **all 2,212** distinct valid 35-point classes found |
 | `certificates/MANIFEST.json` | sizes, file hashes, canonical symmetry hashes, invariants |
 | `verification/verify_all.py` | standalone exact checker + mutation tests |
 | `verification/verify_independent.cpp` | second, independent checker (C++, different algorithm) |
@@ -70,20 +80,20 @@ radius).
 
 ### The 35-point material
 
-The campaign found **1,685 distinct valid 35-point configurations** (distinct
-under the 48 grid isometries). Publishing all of them as separate files would
-be noise, so:
+The campaign found **2,212 distinct valid 35-point configurations** (distinct
+under the 48 grid isometries). All of them are published, in two forms:
 
-- **19 representatives** are published in full, chosen deterministically:
+- **29 representatives** are published in full, chosen deterministically:
   stratified across the two invariants that actually vary — number of
   collinear triples (0–3) and number of boundary points (13–21) — taking the
-  lexicographically smallest canonical hash in each cell.
-- **All 1,685 canonical hashes** are published in
-  `certificates/35-point/canonical-hashes.json`, so anyone can test whether a
-  35-point set they find is new to this campaign without us shipping 1,685
-  files.
+  lexicographically smallest canonical hash in each cell. All 29 non-empty
+  cells are covered.
+- **All 2,212 configurations** are published in full in
+  `certificates/35-point/all-35pt.jsonl.gz` (263 KB), with their canonical
+  hashes indexed in `canonical-hashes.json`. Every hash and every figure in
+  the invariant tables can therefore be recomputed independently.
 
-Every one of the 1,685 has trivial stabilizer, all-distinct distance
+Every one of the 2,212 has trivial stabilizer, all-distinct distance
 signatures, at most 4 points per axis-plane, and min |det| = 2.
 
 ## The three known 36-point witnesses
@@ -137,7 +147,7 @@ provenance is in `provenance/`.
 
 The search is heuristic; the certificates are not. Whatever produced them,
 the two JSON files either satisfy the stated condition or they do not, and
-`verification/verify_all.py` settles that question independently in about a
+`verification/verify_all.py` settles that question independently in under a
 minute.
 
 ## About the name

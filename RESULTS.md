@@ -123,39 +123,56 @@ not a new bound.
 
 ## The 35-point material
 
-Alongside the two 36-point witnesses, the campaign produced **1,685 distinct
+Alongside the two 36-point witnesses, the campaign produced **2,212 distinct
 valid 35-point configurations**, counted up to the 48 isometries of the grid.
 These are not a bound (35 < 36) but they map the structure of the dense regime
 at n = 13, and no comparable set is published elsewhere.
 
-Measured invariants across all 1,685:
+Measured invariants across all 2,212:
 
 | Invariant | Distribution |
 |---|---|
-| Stabilizer order (48-element grid group) | 1 for all 1,685 |
-| Distinct distance signatures | 35 / 35 for all 1,685 |
-| Max points per axis-plane | 4 for all 1,685 (the trivial maximum) |
-| min \|det\| | 2 for all 1,685 |
-| Collinear triples | 0: 1,292 · 1: 356 · 2: 35 · 3: 2 |
-| Boundary points | 13: 8 · 14: 22 · 15: 134 · 16: 304 · 17: 484 · 18: 452 · 19: 197 · 20: 73 · 21: 11 |
+| Stabilizer order (48-element grid group) | 1 for all 2,212 |
+| Distinct distance signatures | 35 / 35 for all 2,212 |
+| Max points per axis-plane | 4 for all 2,212 (the trivial maximum) |
+| min \|det\| | 2 for all 2,212 |
+| Collinear triples | 0: 1,692 · 1: 471 · 2: 47 · 3: 2 |
+| Boundary points | 13: 8 · 14: 34 · 15: 169 · 16: 381 · 17: 593 · 18: 625 · 19: 286 · 20: 99 · 21: 17 |
 
 Two observations worth recording:
 
 1. **Every valid 35-point set found is chiral with trivial symmetry**, exactly
    like the two 36-point witnesses. Not one centrosymmetric 35-point set
-   appeared. This is consistent with the parity argument (a centrosymmetric set
-   has even size unless it uses the grid centre, which is excluded here), and it
-   means the dense regime at odd sizes is necessarily asymmetric.
-2. **Collinear triples are rare but not forbidden.** 1,292 of 1,685 (77%) have
+   appeared — and for odd sizes this is forced, not luck:
+
+   > **Proposition.** For odd n, no valid set of odd size is invariant under the
+   > central inversion `σ: p ↦ (n−1, n−1, n−1) − p`.
+   >
+   > *Proof.* `σ` is an involution, so it partitions an invariant set into
+   > 2-element orbits and fixed points. Its only fixed point on the grid is the
+   > centre `c = ((n−1)/2)·(1,1,1)`, which is a grid point precisely when n is
+   > odd. An invariant set of odd size must therefore contain `c`. But for any
+   > other point `p` in the set, `σ(p)` is also in it, and `c`, `p`, `σ(p)` are
+   > collinear with `c` the midpoint. Take two such pairs `{p, σ(p)}` and
+   > `{q, σ(q)}` with `q ∉ {p, σ(p)}`: the five points `c, p, σ(p), q, σ(q)` all
+   > lie in the plane spanned by `p−c` and `q−c` through `c`, hence are
+   > coplanar and forbidden. So an invariant odd set has at most 3 points. ∎
+
+   For n = 13 this rules out centrosymmetric sets of size 35 outright, which is
+   why the 2,212 configurations are all asymmetric. The observation is a
+   corollary, not a finding.
+2. **Collinear triples are rare but not forbidden.** 1,692 of 2,212 (76%) have
    none at all; only two have three. Three points on a line are legal — four are
    not — so this measures how close the configurations sit to the line
    constraint.
 
-19 representatives are published in `certificates/35-point/`, selected
-deterministically: for each (collinear triples, boundary points) cell of the
-table above, the set with the lexicographically smallest canonical hash. The
-complete index of all 1,685 canonical hashes is in
-`certificates/35-point/canonical-hashes.json`.
+All 2,212 configurations are published in full in
+`certificates/35-point/all-35pt.jsonl.gz` (263 KB), so every figure in the
+table above can be recomputed independently rather than taken on trust. In
+addition, 29 of them are published as individual certificate files, selected
+deterministically: for each non-empty (collinear triples, boundary points)
+cell, the set with the lexicographically smallest canonical hash. All 29
+non-empty cells are covered.
 
 **Provenance caveat.** 18 further 35-point sets produced by an early GPU search
 lane were found to be **invalid** on exact re-checking (they contained five

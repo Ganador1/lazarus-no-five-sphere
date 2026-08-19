@@ -138,6 +138,44 @@ def distance_signatures(points: list[tuple[int, int, int]]) -> list[tuple[int, .
     return out
 
 
+def affine_dimension(points: list[tuple[int, int, int]]) -> int:
+    """Dimension of the affine span, by exact integer elimination.
+
+    The chirality argument needs this to be 3: "the isometry fixes every point,
+    therefore it is the identity" only follows if the points affinely span R^3.
+    """
+    if not points:
+        return -1
+    origin = points[0]
+    rows = [[q[i] - origin[i] for i in range(3)] for q in points[1:]]
+    rank = 0
+    for col in range(3):
+        pivot = next((i for i in range(rank, len(rows)) if rows[i][col] != 0), None)
+        if pivot is None:
+            continue
+        rows[rank], rows[pivot] = rows[pivot], rows[rank]
+        for i in range(len(rows)):
+            if i != rank and rows[i][col] != 0:
+                a, b = rows[rank][col], rows[i][col]
+                rows[i] = [a * x - b * y for x, y in zip(rows[i], rows[rank])]
+        rank += 1
+    return rank
+
+
+def pairwise_distance_multiset(points: list[tuple[int, int, int]]) -> tuple[int, ...]:
+    """Sorted multiset of all C(n,2) squared distances.
+
+    This is a complete invariant under *every* Euclidean isometry, not merely
+    the 48 that map the grid to itself. Two sets with different multisets are
+    therefore not congruent in R^3 at all — strictly stronger than showing they
+    lie in different orbits of the grid symmetry group.
+    """
+    return tuple(sorted(
+        (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2
+        for a, b in itertools.combinations(points, 2)
+    ))
+
+
 def canonical_hash(points: list[tuple[int, int, int]], grid_n: int = GRID_N) -> str:
     """SHA-256 of the lexicographically smallest image under the 48 isometries.
 
@@ -280,15 +318,41 @@ def main() -> int:
                 sigs = distance_signatures(points)
                 distinct = len(set(sigs))
                 chiral = (reversing == 0)
+                affdim = affine_dimension(points)
                 print(f"        stabilizer order={len(stab)}  "
                       f"orientation-reversing={reversing}  "
                       f"distinct distance signatures={distinct}/{len(points)}  "
-                      f"chiral={chiral}")
+                      f"affine dim={affdim}  chiral={chiral}")
+                if affdim != 3:
+                    print(f"FAIL  {label}: affine dimension {affdim}, expected 3 "
+                          f"(the chirality argument requires a full-dimensional span)")
+                    failures += 1
                 if entry.get("chiral") is not None and entry["chiral"] != chiral:
                     print(f"FAIL  {label}: manifest chirality mismatch")
                     failures += 1
                 else:
                     passes += 1
+
+    print()
+    print("-" * 72)
+    print("Pairwise Euclidean non-congruence of the 36-point witnesses")
+    print("-" * 72)
+
+    thirty_six = [
+        (e.get("label", e["path"]), load_points(ROOT / e["path"]))
+        for e in manifest["certificates"]
+        if e["size"] == 36 and (ROOT / e["path"]).exists()
+    ]
+    for (la, pa), (lb, pb) in itertools.combinations(thirty_six, 2):
+        ma, mb = pairwise_distance_multiset(pa), pairwise_distance_multiset(pb)
+        if ma != mb:
+            print(f"PASS  {la} vs {lb}: distinct squared-distance multisets")
+            print(f"        not congruent under ANY Euclidean isometry "
+                  f"(stronger than the 48 grid symmetries)")
+            passes += 1
+        else:
+            print(f"FAIL  {la} vs {lb}: identical distance multisets")
+            failures += 1
 
     print()
     print("-" * 72)

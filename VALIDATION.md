@@ -6,8 +6,9 @@ things you end up trusting are your own compiler, your own Python interpreter,
 your own reading of two short programs, and your own comparison of the frozen
 problem statement against its public source.
 
-**Honest time budget: about 20 minutes.** Five to run both checkers, ten to
-read them, five to compare the statement against the source. This bundle is
+**Honest time budget: about 15 minutes.** Roughly one minute to run both
+checkers (measured: 44 s for the Python one on a 2024 laptop), ten to read
+them, a few more to compare the statement against the source. This bundle is
 small on purpose.
 
 ---
@@ -138,7 +139,7 @@ Python checker (no dependencies, no network):
 python3 verification/verify_all.py
 ```
 
-Expect `TOTAL: 50 PASS, 0 FAIL` and exit code 0.
+Expect `TOTAL: 71 PASS, 0 FAIL` and exit code 0.
 
 C++ checker:
 
@@ -168,10 +169,22 @@ Bound for the C++ checker: coordinates lie in [0,12], so lifted entries are at
 most 12²·3 = 432. The Leibniz expansion sums 120 products of 5 entries, so
 |det| < 120 · 432⁵ ≈ 1.9 × 10¹⁵, well inside int64. Python is unbounded.
 
-The observed minimum |det| across all three witnesses is exactly 2. This is
-consistent with the known parity property of this lifted determinant on the
-integer grid (all such determinants are even), so 2 is the smallest possible
-nonzero value, not a near-miss.
+The observed minimum |det| across all three witnesses is exactly 2, and this is
+optimal, not a near-miss. **Proof that every such determinant is even:** over
+`F_2`, `x² ≡ x`, so the lifted fourth entry satisfies
+`x² + y² + z² ≡ x + y + z (mod 2)`. The fourth column is therefore congruent
+mod 2 to the sum of the first three, the matrix is singular over `F_2`, and its
+determinant is even. Hence 2 is the smallest attainable nonzero value.
+
+**On the determinant criterion itself.** `det = 0` for five points means their
+lifts are linearly dependent, i.e. they satisfy a common relation
+`a(x²+y²+z²) + bx + cy + dz + e = 0`. If `a ≠ 0` this is a sphere
+`(x - β)² + (y - γ)² + (z - δ)² = ρ`; if `a = 0` it is a plane. The degenerate
+reading — a "sphere" with `ρ ≤ 0`, which has no real points or a single one —
+cannot arise here, because the relation is satisfied by five *distinct real*
+grid points, forcing `ρ > 0`. So a vanishing determinant always witnesses a
+genuine sphere or plane through the five points, and a nonvanishing one always
+rules both out.
 
 ---
 
