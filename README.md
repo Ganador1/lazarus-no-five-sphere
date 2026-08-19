@@ -1,6 +1,6 @@
 # Lazarus — chiral witnesses for C(13) ≥ 36
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21988176.svg)](https://doi.org/10.5281/zenodo.21988176)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21988175.svg)](https://doi.org/10.5281/zenodo.21988175)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data & text: CC BY 4.0](https://img.shields.io/badge/data%20%26%20text-CC%20BY%204.0-lightgrey.svg)](LICENSE-CC-BY-4.0.md)
 
@@ -35,7 +35,7 @@ python3 verification/verify_all.py
 ```
 
 Expected output ends with `TOTAL: 71 PASS, 0 FAIL` and exit code 0.
-It takes about a minute (44 s measured): the bundle's certificates are
+It takes about a minute (56 s measured): the bundle's certificates are
 checked exhaustively over every five-point subset.
 
 The verifier checks every one of the C(36,5) = 376,992 five-point subsets of
@@ -77,6 +77,7 @@ radius).
 | `RESULTS.md` | exact claim, comparison table, and what this does **not** show |
 | `VALIDATION.md` | how to verify this bundle assuming you trust nothing here |
 | `provenance/SEARCH.md` | how the certificates were found, and what that does not prove |
+| `CHANGELOG.md` | what changed in each release, and why the class count moved |
 
 ### The 35-point material
 
@@ -167,9 +168,9 @@ circling a single exhausted basin around the known record.
 
 ```
 Arangio, G. V. (2026). Lazarus — chiral 36-point witnesses for C(13) ≥ 36
-(no 5 on a sphere grid problem). Zenodo. https://doi.org/10.5281/zenodo.21988176
+(no 5 on a sphere grid problem). Zenodo. https://doi.org/10.5281/zenodo.21988175
 ```
 
-Concept DOI [10.5281/zenodo.21988176](https://doi.org/10.5281/zenodo.21988176)
+Concept DOI [10.5281/zenodo.21988175](https://doi.org/10.5281/zenodo.21988175)
 always resolves to the latest version. Machine-readable metadata is in
 `CITATION.cff`.

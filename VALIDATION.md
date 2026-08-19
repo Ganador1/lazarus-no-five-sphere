@@ -7,7 +7,7 @@ your own reading of two short programs, and your own comparison of the frozen
 problem statement against its public source.
 
 **Honest time budget: about 15 minutes.** Roughly one minute to run both
-checkers (measured: 44 s for the Python one on a 2024 laptop), ten to read
+checkers (measured: 56 s for the Python one on a 2024 laptop), ten to read
 them, a few more to compare the statement against the source. This bundle is
 small on purpose.
 

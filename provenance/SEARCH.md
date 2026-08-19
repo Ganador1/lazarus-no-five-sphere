@@ -111,8 +111,8 @@ How it was caught and what was done:
 - Random sampling of that lane's 36-point outputs under exact verification
   found 0 of 10 valid; the lane was stopped and rewritten to require a
   certified zero-conflict state before writing.
-- Exhaustive re-checking of every distinct 35-point class in the campaign
-  (1,636 classes) found **18 invalid**, all from that lane. They are excluded
+- Exhaustive re-checking of every distinct 35-point class produced up to that
+  point (1,636 classes at the time) found **18 invalid**, all from that lane. They are excluded
   from this bundle and from the published hash index.
 - Separately, the same lane's output had a 76% duplicate rate, which is why
   canonical hashing under the 48 isometries — not file hashing — is used
@@ -128,9 +128,11 @@ reported a "new" 36-point set that was in fact the already-known
 centrosymmetric record in a different point ordering. Only canonical hashing
 under the full symmetry group distinguished them.
 
-## What else the campaign found (not published here)
+## What else the campaign found
 
-- Approximately 665 distinct valid 35-point sets across all lanes.
+- 2,212 distinct valid 35-point classes across all lanes, counted up to the
+  48 grid isometries. All of them are published in
+  `certificates/35-point/all-35pt.jsonl.gz`.
 - Multiple 37-point candidates with 21–25 degenerate 5-subsets (none valid).
 - Four independent rediscoveries of the known centrosymmetric record, each
   initially misreported as a new witness until canonical-hash comparison

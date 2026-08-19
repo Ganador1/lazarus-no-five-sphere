@@ -1,6 +1,6 @@
 # RESULTS — exact claim, evidence, and limits
 
-Archived at Zenodo: [10.5281/zenodo.21988176](https://doi.org/10.5281/zenodo.21988176)
+Archived at Zenodo: [10.5281/zenodo.21988175](https://doi.org/10.5281/zenodo.21988175)
 · Source: <https://github.com/Ganador1/lazarus-no-five-sphere>
 
 ## The claim, stated precisely
@@ -145,22 +145,31 @@ Two observations worth recording:
    like the two 36-point witnesses. Not one centrosymmetric 35-point set
    appeared — and for odd sizes this is forced, not luck:
 
-   > **Proposition.** For odd n, no valid set of odd size is invariant under the
-   > central inversion `σ: p ↦ (n−1, n−1, n−1) − p`.
+   > **Proposition.** Let `σ` be the inversion `p ↦ 2z − p` through any centre
+   > `z ∈ (½ℤ)³`. A valid set invariant under `σ` has **odd size at most 3**.
+   > (Even-sized invariant sets are unconstrained by this argument; the
+   > 36-point record is one.)
    >
-   > *Proof.* `σ` is an involution, so it partitions an invariant set into
-   > 2-element orbits and fixed points. Its only fixed point on the grid is the
-   > centre `c = ((n−1)/2)·(1,1,1)`, which is a grid point precisely when n is
-   > odd. An invariant set of odd size must therefore contain `c`. But for any
-   > other point `p` in the set, `σ(p)` is also in it, and `c`, `p`, `σ(p)` are
-   > collinear with `c` the midpoint. Take two such pairs `{p, σ(p)}` and
-   > `{q, σ(q)}` with `q ∉ {p, σ(p)}`: the five points `c, p, σ(p), q, σ(q)` all
-   > lie in the plane spanned by `p−c` and `q−c` through `c`, hence are
-   > coplanar and forbidden. So an invariant odd set has at most 3 points. ∎
+   > *Proof.* `σ` is an involution, so it partitions an invariant set `S` into
+   > 2-element orbits `{p, σ(p)}` and fixed points. Its only fixed point is `z`
+   > itself. If `|S|` is odd, the orbits cover an even number of elements, so
+   > `S` must contain `z` — in particular `z` is then a grid point.
+   >
+   > Suppose `|S| ≥ 5` and odd. Then besides `z` it contains at least two full
+   > orbits `{p, σ(p)}` and `{q, σ(q)}` with `q ∉ {p, σ(p)}`. Each of `z, p,
+   > σ(p)` is collinear (with `z` the midpoint of `p` and `σ(p)`), and likewise
+   > for `q`. All five points lie in the affine span of `z`, `p − z` and
+   > `q − z`, which has dimension at most 2 — a plane when `p − z` and `q − z`
+   > are independent, and a line when they are parallel (which does occur on the
+   > grid: `z = (6,6,6)`, `p = (0,0,0)`, `q = (1,1,1)`). Either way the five
+   > points are coplanar, hence forbidden. So `|S| ≤ 3`. ∎
 
-   For n = 13 this rules out centrosymmetric sets of size 35 outright, which is
-   why the 2,212 configurations are all asymmetric. The observation is a
-   corollary, not a finding.
+   For n = 13 this rules out inversion-symmetric sets of size 35 for **any**
+   centre, not just the grid centre. It does not, however, rule out other
+   symmetries: a 35-point set could in principle admit a mirror or a 180°
+   rotation without being inversion-symmetric. That none of the 2,212 admits
+   any non-trivial symmetry at all is an **empirical** finding, not a corollary
+   of this proposition.
 2. **Collinear triples are rare but not forbidden.** 1,692 of 2,212 (76%) have
    none at all; only two have three. Three points on a line are legal — four are
    not — so this measures how close the configurations sit to the line

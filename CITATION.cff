@@ -8,15 +8,15 @@ authors:
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0005-9759-1154"
 repository-code: "https://github.com/Ganador1/lazarus-no-five-sphere"
-doi: "10.5281/zenodo.21988176"
+doi: "10.5281/zenodo.21988175"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.21988176"
+    value: "10.5281/zenodo.21988175"
     description: "Zenodo concept DOI (always resolves to the latest version)"
 # The certificates, text and data (the substance of this deposit) are CC BY 4.0.
 # The two verifier programs under verification/ are MIT; see LICENSE.
 license: CC-BY-4.0
-date-released: "2026-08-18"
+date-released: "2026-08-19"
 keywords:
   - discrete geometry
   - combinatorics
